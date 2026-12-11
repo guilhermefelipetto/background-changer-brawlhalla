@@ -13,4 +13,6 @@ PyInstaller.__main__.run([
     '--windowed',
     '--noconfirm',
     '--add-data', f'original_backgrounds{os.pathsep}original_backgrounds',
+    # Temas e fontes do CustomTkinter sao arquivos de dados do pacote
+    '--collect-data', 'customtkinter',
 ])

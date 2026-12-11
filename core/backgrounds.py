@@ -22,7 +22,7 @@ STATE_FILE = 'estado.json'
 def list_backgrounds(directory):
     directory = Path(directory)
     if not directory.is_dir():
-        raise FileNotFoundError(f'Pasta de backgrounds nao encontrada: {directory}')
+        raise FileNotFoundError(f'Pasta de backgrounds não encontrada: {directory}')
     return sorted(p for p in directory.iterdir()
                   if p.is_file() and p.suffix.lower() in IMAGE_EXTS)
 
@@ -198,7 +198,7 @@ def restaurar_imagens_originais(game_dir, backup_dir, bundled_dir, progress=None
 
     if not sources:
         raise FileNotFoundError(
-            'Nao achei nenhuma copia dos backgrounds originais para restaurar. '
+            'Não achei nenhuma cópia dos backgrounds originais para restaurar. '
             'Use "Verificar integridade dos arquivos" na Steam para baixar os originais de novo.')
 
     for i, (src, target) in enumerate(sources, 1):

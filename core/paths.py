@@ -26,7 +26,10 @@ def user_data_dir():
     elif sys.platform == 'darwin':
         base = Path.home() / 'Library' / 'Application Support'
     else:
-        base = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local' / 'share')
+        # Dentro da sandbox da Steam Flatpak (modo --reaplicar) o XDG_DATA_HOME
+        # aponta para a pasta da Steam; a pasta de dados tem que ser a mesma.
+        xdg = None if os.environ.get('FLATPAK_ID') else os.environ.get('XDG_DATA_HOME')
+        base = Path(xdg or Path.home() / '.local' / 'share')
     path = base / APP_NAME
     path.mkdir(parents=True, exist_ok=True)
     return path
