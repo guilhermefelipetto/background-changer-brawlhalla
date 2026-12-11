@@ -20,6 +20,10 @@ ACCENT_HOVER = '#C98A2B'
 MUTED = '#9AA0A6'
 CARD = ('#EBEBEB', '#22252B')
 WARN_BG = ('#FFF1D6', '#3A2E17')
+DISABLED = ('#C9C9C9', '#3A3E45')
+# Laranja mais escuro no ajuste selecionado, para o texto claro ter contraste
+SELECTED = '#A8641F'
+SELECTED_HOVER = '#8F5418'
 
 FIT_OPTIONS = {'Preencher': bg.FIT_FILL, 'Esticar': bg.FIT_STRETCH, 'Original': bg.FIT_KEEP}
 FIT_HELP = {
@@ -35,8 +39,8 @@ class App:
         ctk.set_default_color_theme('dark-blue')
         self.root = ctk.CTk()
         self.root.title(f'Background Changer para Brawlhalla {__version__}')
-        self.root.geometry('960x600')
-        self.root.minsize(900, 560)
+        self.root.geometry('980x700')
+        self.root.minsize(920, 680)
 
         self.config = paths.load_json(CONFIG_FILE)
         self.state = paths.load_json(bg.STATE_FILE)
@@ -144,7 +148,7 @@ class App:
         self.seg_fit = ctk.CTkSegmentedButton(
             left, values=list(FIT_OPTIONS), variable=self.var_fit_label,
             command=lambda _v: self._on_fit_change(),
-            selected_color=ACCENT, selected_hover_color=ACCENT_HOVER, text_color=('#1B1B1B', '#E6E6E6'))
+            selected_color=SELECTED, selected_hover_color=SELECTED_HOVER, text_color=('#1B1B1B', '#F2F2F2'))
         self.seg_fit.grid(row=4, column=0, **pad)
         self.lbl_fit = ctk.CTkLabel(left, text=FIT_HELP[self.fit], text_color=MUTED, anchor='w',
                                     justify='left', wraplength=260)
@@ -182,6 +186,7 @@ class App:
         self.progress = ctk.CTkProgressBar(footer, width=220, progress_color=ACCENT)
         self.progress.set(0)
         self.progress.grid(row=0, column=1, sticky='e')
+        self.progress.grid_remove()  # so aparece durante uma tarefa
 
         self._refresh_buttons()
 
@@ -191,6 +196,10 @@ class App:
 
         def set_state(widget, ok):
             widget.configure(state='normal' if ok else 'disabled')
+            if widget in (self.btn_substituir, self.btn_reaplicar):
+                # Botao principal desativado fica cinza, para nao parecer clicavel
+                widget.configure(fg_color=ACCENT if ok else DISABLED,
+                                 text_color_disabled=MUTED)
 
         set_state(self.selecao_btn, livre)
         set_state(self.btn_substituir, tem_dir and self.imagem_selecionada is not None)
@@ -354,6 +363,7 @@ class App:
         self._refresh_buttons()
         self.var_status.set(descricao)
         self.progress.set(0)
+        self.progress.grid()
 
         def progress(i, total):
             self._tasks.put(('progress', i / total))
@@ -378,11 +388,16 @@ class App:
                     _, on_done, result, error = item
                     self._busy = False
                     self.progress.set(0 if error else 1)
+                    self.root.after(1500, self._esconder_progresso)
                     on_done(result, error)
                     self._refresh_buttons()
         except queue.Empty:
             pass
         self.root.after(50, self._poll_tasks)
+
+    def _esconder_progresso(self):
+        if not self._busy:
+            self.progress.grid_remove()
 
     def _aplicar(self, imagem, modo, descricao):
         diretorio = self.diretorio_brawlhalla
