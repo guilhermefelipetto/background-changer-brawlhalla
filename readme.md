@@ -18,7 +18,7 @@ App em Python (interface em CustomTkinter) para trocar o background de todos os 
   "<caminho do app>" --reaplicar %command%
   ```
 
-  O app regrava só se algo mudou, sem abrir janela, e depois abre o jogo. Erros vão para `reaplicar.log` e nunca impedem o jogo de abrir. Na Steam Flatpak, rode uma vez o comando `flatpak override` que o app mostra, para liberar o acesso à pasta do app.
+  O app regrava só se algo mudou, sem abrir janela, e depois abre o jogo. Erros vão para `reaplicar.log` e nunca impedem o jogo de abrir. Na Steam Flatpak, rode uma vez o comando `flatpak override` que o app mostra **antes** de colar a opção: sem ele a Steam não enxerga o app e o jogo não abre.
 - **Aviso de versão nova:** ao abrir, o app consulta o último release no GitHub e mostra um botão se houver versão mais nova.
 
 Configuração, backup e log ficam em:

@@ -491,9 +491,10 @@ class App:
         if override:
             ctk.CTkLabel(
                 janela, justify='left', anchor='w', wraplength=600,
-                text='Sua Steam é Flatpak: ela só enxerga a pasta do app depois deste comando, '
-                     'rodado uma vez no terminal. Use o executável gerado pelo build, porque o '
-                     'Python de dentro da Steam não tem o Pillow.').grid(
+                text='Sua Steam é Flatpak: rode este comando uma vez no terminal ANTES de colar a '
+                     'opção de inicialização. Sem ele a Steam não enxerga o app e o jogo não abre. '
+                     'Use o executável gerado pelo build, porque o Python de dentro da Steam não '
+                     'tem o Pillow.').grid(
                 row=linha, column=0, sticky='ew', padx=20, pady=(12, 4))
             caixa2 = ctk.CTkTextbox(janela, height=60, wrap='word')
             caixa2.insert('1.0', override)
