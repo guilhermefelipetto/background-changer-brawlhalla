@@ -1,23 +1,18 @@
-import tempfile
-import atexit
-import os
-
-from app import App
-
-def main():
-    diretorio_temporario = tempfile.mkdtemp()
-
-    app = App()
-    app.run()
-
-    atexit.register(limpar_diretorio_temporario, diretorio_temporario)
+import sys
 
 
-def limpar_diretorio_temporario(diretorio_temporario):
-    for arquivo in os.listdir(diretorio_temporario):
-        caminho_arquivo = os.path.join(diretorio_temporario, arquivo)
-        os.remove(caminho_arquivo)
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == '--reaplicar':
+        # Modo das opcoes de inicializacao da Steam: sem janela, e tudo o que
+        # vem depois de --reaplicar e o comando do jogo (%command%).
+        from core.reapply import run_cli
+        return run_cli(argv[1:])
+
+    from app import App
+    App().run()
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
